@@ -230,7 +230,7 @@
         data.addColumn('number', 'Completed');
 				data.addColumn('number', 'Missing');
         data.addColumn('number', 'Completed %');
-        data.addColumn('string', 'Notes');
+        //data.addColumn('string', 'Notes');
         data.addColumn('number', 'Priority Score');
         data.addColumn('number', 'Priority');
 
@@ -242,7 +242,8 @@
         //add data
         for (i = 0; i < daily_plan_data_asq.length; i++) {
           if (((daily_plan_data_asq[i].Difference < 0)  //airline-dest still missing data
-                ||(daily_plan_data_asq[i].Priority > 0)) // or either airline or dest still missing data
+                //||(daily_plan_data_asq[i].Priority > 0) // or either airline or dest still missing data
+              )
               && (daily_plan_data_asq[i].Quota > 0) //place holder only
              )
           {
@@ -257,7 +258,7 @@
                 Number(row.remaining_flights), Number(row.Quota), Number(row.Completed), 
                 Number(row.Difference), 
                 Number(row.Completed_percent), 
-                row.ASQ_missing,
+                //row.ASQ_missing,
                 Number(row.Prioritisation_score), 
                 Number(row.Priority)]]);
           }
