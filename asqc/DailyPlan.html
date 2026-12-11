@@ -3,11 +3,7 @@
 		<title>Daily plan - BSL ASQ Commercial Survey</title>
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
 
-    <script src="../mkt/data/Departures_flight_list.js"></script>
-		<script src="../mkt/data/routes_mapping.js"></script>
 
-    <script src="scripts/PrepareData_ASQ.js"></script>
-    <script src="scripts/CalculateData_ASQ.js"></script>
     
     <style>
       .table-font {
@@ -103,7 +99,7 @@
     async function loadDataScripts() {
       // Build URLs with or without token
       let interviewStatsUrl, flightListUrl, quotaAirlineDestUrl,  quotaAirlineUrl,  quotaDestUrl;
-      let quotaDataUrl, invalidCasesUrl;
+      let quotaDataUrl, invalidCasesUrl, routesMappingUrl;
 
       if (requiresToken && userToken) {
         // Primary server with token
@@ -111,12 +107,16 @@
         quotaAirlineDestUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Airline_Dest.js?token=${userToken}`;
         quotaAirlineUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Airlines.js?token=${userToken}`;
         quotaDestUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Dest.js?token=${userToken}`;
+        flightListUrl = `${dataSourceBase}/BSL_MKT/Departures_flight_list.js?token=${userToken}`;
+        routesMappingUrl = `${dataSourceBase}/BSL_MKT/routes_mapping.js?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics_asq.js`;
         quotaAirlineDestUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Airline_Dest.js`;
         quotaAirlineUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Airlines.js`;
         quotaDestUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Dest.js`;
+        flightListUrl = `${dataSourceBase}/BSL_MKT/Departures_flight_list.js`;
+        routesMappingUrl = `${dataSourceBase}/BSL_MKT/routes_mapping.js`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction
@@ -126,6 +126,8 @@
         await fetchAndEval(quotaAirlineDestUrl);
         await fetchAndEval(quotaAirlineUrl);
         await fetchAndEval(quotaDestUrl);
+        await fetchAndEval(flightListUrl);
+        await fetchAndEval(routesMappingUrl);
 
         console.log('Remote data scripts loaded successfully');
 

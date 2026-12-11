@@ -6,7 +6,8 @@
   <script>
     console.log("restart interview");
     localStorage.clear();
-    let url = "https://silverliningresearch.github.io/bsl/mkt/survey";
+    let token = new URLSearchParams(window.location.search).get('token') || '';
+    let url = "https://silverliningresearch.github.io/bsl/mkt/survey?token=" + token;
     window.location.href = url;
 </script>
 

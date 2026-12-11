@@ -3,13 +3,7 @@
 		<title>BSL - Marketing Survey</title>
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     
-		<script src="data/quota_data.js"></script>
-    <script src="data/Departures_flight_list.js"></script>
-		<script src="data/routes_mapping.js"></script>
 
-    <script src="data/invalid_cases.js"></script>
-    <script src="scripts/CalculateData.js"></script>
-    <script src="scripts/PrepareData.js"></script>
     
     <!-- <script type="text/javascript" src="https://silverliningresearch.github.io/daily_plan_data_sur_v3/BSL_MKT/destAirlines_statistics.js"></script>  -->
 
@@ -130,16 +124,22 @@
     async function loadDataScripts() {
       // Build URLs with or without token
       let interviewStatsUrl, flightListUrl;
-      let quotaDataUrl, invalidCasesUrl;
+      let quotaDataUrl, invalidCasesUrl, routesMappingUrl;
 
       if (requiresToken && userToken) {
         // Primary server with token
         interviewStatsUrl = `${dataSourceBase}/${prj}/destAirlines_statistics.js?token=${userToken}`;
         quotaDataUrl = `${dataSourceBase}/${prj}/quota_data.js?token=${userToken}`;
+        flightListUrl = `${dataSourceBase}/${prj}/Departures_flight_list.js?token=${userToken}`;
+        routesMappingUrl = `${dataSourceBase}/${prj}/routes_mapping.js?token=${userToken}`;
+        invalidCasesUrl = `${dataSourceBase}/${prj}/invalid_cases.js?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         interviewStatsUrl = `${dataSourceBase}/${prj}/destAirlines_statistics.js`;
         quotaDataUrl = `${dataSourceBase}/${prj}/quota_data.js`;
+        flightListUrl = `${dataSourceBase}/${prj}/Departures_flight_list.js`;
+        routesMappingUrl = `${dataSourceBase}/${prj}/routes_mapping.js`;
+        invalidCasesUrl = `${dataSourceBase}/${prj}/invalid_cases.js`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction
@@ -147,6 +147,9 @@
         console.log('Loading script:', interviewStatsUrl);
         await fetchAndEval(interviewStatsUrl);
         await fetchAndEval(quotaDataUrl);
+        await fetchAndEval(flightListUrl);
+        await fetchAndEval(routesMappingUrl);
+        await fetchAndEval(invalidCasesUrl);
         console.log('Remote data scripts loaded successfully');
       } catch (error) {
         console.error('Error loading remote data scripts:', error);

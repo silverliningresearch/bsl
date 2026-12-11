@@ -15,7 +15,6 @@
       }
     </style>
 
-		<script src="data/routes_mapping.js"></script>
 
   
   <!-- >>>Datagateway -->
@@ -101,6 +100,7 @@
       // Build URLs with or without token
       let interviewStatsUrl, flightListUrl;
       let quotaDataUrl, invalidCasesUrl;
+      let interviewerMKTStatsUrl, interviewerArrStatsUrl, interviewerDepStatsUrl, interviewerComStatsUrl;
 
       if (requiresToken && userToken) {
         // Primary server with token

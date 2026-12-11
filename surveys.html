@@ -40,7 +40,7 @@
 
    <h3>
     </br>
-    <a href="https://silverliningresearch.github.io/bsl/mkt/start" target="_blank">
+    <a href="https://silverliningresearch.github.io/bsl/mkt/start" target="_blank" class="pass-param">
 	01. Marketing Survey - Survey Link
     </a>
 
@@ -48,6 +48,46 @@
   </h3>
 
 
+  <script>
+      document.addEventListener('DOMContentLoaded', function() {
+          
+          // --- Helper: Display current parameter on the page for testing ---
+          const paramName = 'token'; // The parameter we are looking for
+          const currentParams = new URLSearchParams(window.location.search);
+          const currentParamValue = currentParams.get(paramName);
+          const statusBox = document.getElementById('status-box');
+          
+          // --- Core Logic: Pass parameter on click ---
+          const links = document.querySelectorAll('.pass-param');
+
+          links.forEach(link => {
+              link.addEventListener('click', function(event) {
+                  event.preventDefault(); // Stop normal click behavior
+                  
+                  const urlParams = new URLSearchParams(window.location.search);
+                  const paramValue = urlParams.get(paramName);
+                  
+                  // Build destination URL
+                  const destinationUrl = new URL(this.href);
+                  
+                  if (paramValue) {
+                      // Append the parameter to the clicked link's destination
+                      destinationUrl.searchParams.set(paramName, paramValue);
+                  } else {
+                      alert("Note: No parameter found in current URL, opening standard link.");
+                  }
+                  
+                  // Navigate to the new URL
+                  if (this.target === '_blank') {
+                      window.open(destinationUrl.toString(), '_blank'); // Opens in new tab
+                  } else {
+                      window.location.href = destinationUrl.toString(); // Opens in same tab
+                  }
+              });
+          });
+
+      });
+  </script>
 </body>
 </html>
 

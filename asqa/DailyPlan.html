@@ -3,7 +3,6 @@
 		<title>Daily plan - BSL ASQ Arrivals Survey</title>
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
   
-    <script src="../mkt/data/Arrivals_flight_list.js"></script>
   
     <style>
       .table-font {
@@ -100,16 +99,18 @@
     async function loadDataScripts() {
       // Build URLs with or without token
       let interviewStatsUrl, flightListUrl, quotaAirlineDestUrl,  quotaAirlineUrl,  quotaDestUrl;
-      let quotaDataUrl, invalidCasesUrl;
+      let quotaDataUrl, invalidCasesUrl, quotaTimeOriginUrl;
 
       if (requiresToken && userToken) {
         // Primary server with token
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics_asq.js?token=${userToken}`;
         quotaTimeOriginUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Time_Origin.js?token=${userToken}`;
+        flightListUrl = `${dataSourceBase}/BSL_MKT/Arrivals_flight_list.js?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics_asq.js`;
         quotaTimeOriginUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Time_Origin.js`;
+        flightListUrl = `${dataSourceBase}/BSL_MKT/Arrivals_flight_list.js`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction
@@ -117,6 +118,7 @@
         console.log('Loading script:', interviewStatsUrl);
         await fetchAndEval(interviewStatsUrl);
         await fetchAndEval(quotaTimeOriginUrl);
+        await fetchAndEval(flightListUrl);
 
         console.log('Remote data scripts loaded successfully');
 
