@@ -101,6 +101,7 @@
       let interviewStatsUrl, flightListUrl;
       let quotaDataUrl, invalidCasesUrl;
       let interviewerMKTStatsUrl, interviewerArrStatsUrl, interviewerDepStatsUrl, interviewerComStatsUrl;
+      let routesMappingUrl;
 
       if (requiresToken && userToken) {
         // Primary server with token
@@ -108,12 +109,14 @@
         interviewerArrStatsUrl = `${dataSourceBase}/BSL_ASQA/completed_by_interviewer_arr.js?token=${userToken}`;
         interviewerDepStatsUrl = `${dataSourceBase}/BSL_ASQD/completed_by_interviewer_dep.js?token=${userToken}`;
         interviewerComStatsUrl = `${dataSourceBase}/BSL_ASQC/completed_by_interviewer_com.js?token=${userToken}`;
+        routesMappingUrl = `${dataSourceBase}/${prj}/routes_mapping.js?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         interviewerMKTStatsUrl = `${dataSourceBase}/${prj}/completed_by_interviewer_mkt.js`;
         interviewerArrStatsUrl = `${dataSourceBase}/BSL_ASQA/completed_by_interviewer_arr.js`;
         interviewerDepStatsUrl = `${dataSourceBase}/BSL_ASQD/completed_by_interviewer_dep.js`;
         interviewerComStatsUrl = `${dataSourceBase}/BSL_ASQC/completed_by_interviewer_com.js`;
+        routesMappingUrl = `${dataSourceBase}/${prj}/routes_mapping.js`;
 
       }
 
@@ -124,6 +127,7 @@
         await fetchAndEval(interviewerArrStatsUrl);     
         await fetchAndEval(interviewerDepStatsUrl);        
         await fetchAndEval(interviewerComStatsUrl);        
+        await fetchAndEval(routesMappingUrl);
 
         console.log('Remote data scripts loaded successfully');
       } catch (error) {
@@ -158,7 +162,8 @@
         .then(code => {
           // Replace first `let/const/var varName` declaration with `globalThis.varName`
           // so the variable is accessible globally after eval
-          const globalCode = code.replace(/^\s*(let|const|var)\s+(\w+)/, 'globalThis.$2');
+          // ponytail: globalizes every column-0 declaration; data files must keep top-level decls unindented
+          const globalCode = code.replace(/^(let|const|var)\s+(\w+)/gm, 'globalThis.$2');
           eval(globalCode);
         });
     }
