@@ -18,7 +18,7 @@
 
   <body>
     <survalyzer-survey
-      surveyhash="ciixyodkwa"
+      surveyhash="ugigfwpmiw"
       tenant="silverlining"
     ></survalyzer-survey>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -26,6 +26,7 @@
     <script src="https://files.survalyzer.eu/public/dependency/jquery/latest/jquery.min.js"></script>
     <script src="https://files.survalyzer.eu/public/dependency/bootstrap/v4/js/bootstrap.bundle.min.js"></script>
     <script src="https://files.survalyzer.eu/public/dependency/embedded/release/survalyzer-survey.js"></script>
+
 
     <!-- >>>Datagateway -->
    <script type="text/javascript">
@@ -108,20 +109,25 @@
     // Load data scripts based on configuration
     async function loadDataScripts() {
       // Build URLs with or without token
-      let flightListUrl;
+      let flightListUrl, keyUrl;
 
       if (requiresToken && userToken) {
         // Primary server with token
         flightListUrl = `${dataSourceBase}/${prj}/Departures_flight_list.js?token=${userToken}`;
+        keyUrl = `${dataSourceBase}/${prj}/key.txt?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         flightListUrl = `${dataSourceBase}/${prj}/Departures_flight_list.js`;
+        keyUrl = `${dataSourceBase}/${prj}/key.txt`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction
       try {
         console.log('Loading script:', flightListUrl);
         await fetchAndEval(flightListUrl);
+        const keyResponse = await fetch(keyUrl);
+        if (!keyResponse.ok) throw new Error(`HTTP ${keyResponse.status} for ${keyUrl}`);
+        googleMapsKey = (await keyResponse.text()).trim();
 
         console.log('Remote data scripts loaded successfully');
 
@@ -133,6 +139,8 @@
       // Load logic scripts after data scripts are loaded
       try {
         await loadScript('scripts/flight_search.js');
+        await loadScript('scripts/airport_search.js');
+        await loadScript(`https://maps.googleapis.com/maps/api/js?key=${googleMapsKey}&callback=initAutocomplete&libraries=places&v=weekly`);
         console.log('Logic scripts loaded successfully');
       } catch (error) {
         console.error('Error loading logic scripts:', error);
@@ -191,6 +199,7 @@
     window.onload = loadConfiguration;
   </script>
   <!-- <<<Datagateway -->
+    <script src="scripts/auto_complete_ui.js"></script>
     <script src="scripts/maps_search.js"></script>
     
     <div id="selectedAddress"></div>
@@ -199,14 +208,14 @@
       class="controls"
       type="text"
       placeholder="Search Box"
+      style="display:none"
     />
 
-    <div id="map">
-      <script
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDyvj3Xxekjs1ZGpv5mtwkblHhmjdPd2SA&callback=initAutocomplete&libraries=places&v=weekly"
-        defer> 
-      </script>
+    <div id="map" style="display:none">
+
     </div>
+
+
 
     <script>
       function startSurvey() {
@@ -215,15 +224,15 @@
           const googleMapsHandler = () => {
             console.log("Current Page Index: ", api.fn.getCurrentPageIndex() );
 
-            if (api.fn.getCurrentPageIndex() === 999) { //Flight departure
+            if (api.fn.getCurrentPageIndex() === 1) { //Flight departure
               showFlightCodeSection() ;
             } else {
               hideFlightCodeSection();
             }
 
             switch(api.fn.getCurrentPageIndex() ) {
-              case 1: 
-                showGoogleMaps("Q242");
+              case 55: 
+                showGoogleMaps("Q245");
                 break;
 
               default:

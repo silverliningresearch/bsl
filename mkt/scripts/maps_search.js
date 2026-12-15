@@ -38,12 +38,9 @@
                 document.getElementById("selectedAddress").innerHTML = "Your selection: Country = " + country + "; Postal Code = " + postal_code + " " + locality + " " + city;
                 var address = document.getElementById("selectedAddress").innerHTML;
 
-                if (current_map_question == "Q242") {
-                  api.fn.answers({Q242_postalcode: postal_code + " - " + locality + ", " + city + ", " + country});
-                } 
-                else if (current_map_question == "Q244") 
+                if (current_map_question == "Q245") 
                 {
-                  api.fn.answers({Q244_postalcode: postal_code + " - " + locality + ", " + city + ", " + country});
+                  api.fn.answers({q245_Goolge_Maps: postal_code + " - " + locality + ", " + city + ", " + country});
                 }
             }
 
