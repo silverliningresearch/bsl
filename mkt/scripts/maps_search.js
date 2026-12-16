@@ -42,6 +42,10 @@
                 {
                   api.fn.answers({q245_Goolge_Maps: postal_code + " - " + locality + ", " + city + ", " + country});
                 }
+                else if (current_map_question == "Q110c")
+                {
+                  api.fn.answers({Q110c_Google_Maps: postal_code + " - " + locality + ", " + city + ", " + country});
+                }
             }
 
             if (postal_code.length > 0) {  

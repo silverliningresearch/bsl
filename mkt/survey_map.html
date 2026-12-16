@@ -27,6 +27,8 @@
     <script src="https://files.survalyzer.eu/public/dependency/bootstrap/v4/js/bootstrap.bundle.min.js"></script>
     <script src="https://files.survalyzer.eu/public/dependency/embedded/release/survalyzer-survey.js"></script>
 
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
 
     <!-- >>>Datagateway -->
    <script type="text/javascript">
@@ -231,7 +233,10 @@
             }
 
             switch(api.fn.getCurrentPageIndex() ) {
-              case 55: 
+              case 31: 
+                showGoogleMaps("Q110c");
+                break;
+              case 56: 
                 showGoogleMaps("Q245");
                 break;
 
