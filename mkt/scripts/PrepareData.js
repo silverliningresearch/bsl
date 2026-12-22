@@ -78,6 +78,21 @@ function initCurrentTimeVars() {
     case "2026-Q4":
         total_quota = 1500;
         break;   
+		
+  case "2027-Q1":      
+        total_quota = 1000;
+        break;    
+
+    case "2027-Q2": 
+        total_quota = 1500;
+        break;         
+    case "2027-Q3":       
+        total_quota = 2000;
+        break;      
+
+    case "2027-Q4":
+        total_quota = 1500;
+        break;  		
 
     default:
       total_quota = 1000;
