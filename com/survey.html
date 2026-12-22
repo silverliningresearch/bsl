@@ -19,8 +19,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
     <script src="https://files.survalyzer.eu/public/dependency/embedded/release/survalyzer-survey-v2.js"></script>
-    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
-    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
 
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
@@ -106,25 +104,26 @@
     // Load data scripts based on configuration
     async function loadDataScripts() {
       // Build URLs with or without token
-      let flightListUrl, keyUrl;
+      // let flightListUrl, keyUrl;
+      let flightListUrl;
 
       if (requiresToken && userToken) {
         // Primary server with token
         flightListUrl = `${dataSourceBase}/${prj}/Departures_flight_list.js?token=${userToken}`;
-        keyUrl = `${dataSourceBase}/${prj}/key.txt?token=${userToken}`;
+        // keyUrl = `${dataSourceBase}/${prj}/key.txt?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         flightListUrl = `${dataSourceBase}/${prj}/Departures_flight_list.js`;
-        keyUrl = `${dataSourceBase}/${prj}/key.txt`;
+        // keyUrl = `${dataSourceBase}/${prj}/key.txt`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction
       try {
         console.log('Loading script:', flightListUrl);
         await fetchAndEval(flightListUrl);
-        const keyResponse = await fetch(keyUrl);
-        if (!keyResponse.ok) throw new Error(`HTTP ${keyResponse.status} for ${keyUrl}`);
-        googleMapsKey = (await keyResponse.text()).trim();
+        // const keyResponse = await fetch(keyUrl);
+        // if (!keyResponse.ok) throw new Error(`HTTP ${keyResponse.status} for ${keyUrl}`);
+        // googleMapsKey = (await keyResponse.text()).trim();
 
         console.log('Remote data scripts loaded successfully');
 
@@ -137,7 +136,7 @@
       try {
         await loadScript('scripts/flight_search.js');
         await loadScript('scripts/airport_search.js');
-        await loadScript(`https://maps.googleapis.com/maps/api/js?key=${googleMapsKey}&callback=initAutocomplete&libraries=places&v=weekly`);
+        // await loadScript(`https://maps.googleapis.com/maps/api/js?key=${googleMapsKey}&callback=initAutocomplete&libraries=places&v=weekly`);
         console.log('Logic scripts loaded successfully');
       } catch (error) {
         console.error('Error loading logic scripts:', error);
@@ -227,18 +226,18 @@
               hideFlightCodeSection();
             }
 
-            switch(api.fn.getCurrentPageIndex() ) {
-              case 31: 
-                showGoogleMaps("Q110c");
-                break;
-              case 56: 
-                showGoogleMaps("Q245");
-                break;
+            // switch(api.fn.getCurrentPageIndex() ) {
+            //   case 31: 
+            //     showGoogleMaps("Q110c");
+            //     break;
+            //   case 56: 
+            //     showGoogleMaps("Q245");
+            //     break;
 
-              default:
-                hideGoogleMaps();
-                break;
-            }
+            //   default:
+            //     hideGoogleMaps();
+            //     break;
+            // }
 
           };
 
