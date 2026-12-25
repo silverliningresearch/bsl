@@ -45,7 +45,8 @@
   <!-- >>>Datagateway -->
   <script type="text/javascript">
     // Configuration for fallback system
-    const CONFIG_URL = 'https://raw.githubusercontent.com/silverliningresearch/aptgateway/main/config.json?t=' + new Date().getTime();
+    // const CONFIG_URL = 'https://raw.githubusercontent.com/silverliningresearch/aptgateway/main/config.json?t=' + new Date().getTime();
+    const CONFIG_URL = "https://silverliningresearch.github.io/aptgateway/config.json";
     let prj ="BSL_MKT";
     
     // Global variables to store config and data sources
@@ -75,7 +76,7 @@
     // Fetch configuration and load data scripts
     async function loadConfiguration() {
       try {
-        const response = fetch(CONFIG_URL);
+        const response = await fetch(CONFIG_URL);
         gatewayConfig = await response.json();
 
         // Determine data source based on mode
@@ -175,7 +176,7 @@
     // Fetch a JS file as text and eval it (bypasses MIME type restriction from raw.githubusercontent.com)
     // Uses globalThis assignment to escape function scope (let/var inside a function eval are NOT global)
     function fetchAndEval(url) {
-      return fetchAndEval(url)
+      return fetch(url)
         .then(response => {
           if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
           return response.text();

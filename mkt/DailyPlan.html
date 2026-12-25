@@ -153,7 +153,7 @@
     // Fetch a JS file as text and eval it (bypasses MIME type restriction from raw.githubusercontent.com)
     // Uses globalThis assignment to escape function scope (let/var inside a function eval are NOT global)
     function fetchAndEval(url) {
-      return fetchAndEval(url)
+      return fetch(url)
         .then(response => {
           if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
           return response.text();
