@@ -120,7 +120,7 @@
       try {
         console.log('Loading script:', flightListUrl);
         await fetchAndEval(flightListUrl);
-        const keyResponse = await fetchAndEval(keyUrl);
+        const keyResponse = await fetch(keyUrl);
         if (!keyResponse.ok) throw new Error(`HTTP ${keyResponse.status} for ${keyUrl}`);
         googleMapsKey = (await keyResponse.text()).trim();
 
